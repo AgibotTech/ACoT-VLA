@@ -28,7 +28,7 @@ You will need 1.8TB of disk storage to download the DROID RLDS dataset.
 
 ## Run
 
-First, change the `rlds_data_dir` path in your `TrainConfig` to the directory that you downloaded the `droid` dataset into (see [src/openpi/training/config.py](src/openpi/training/config.py)).
+First, change the `rlds_data_dir` path in your `TrainConfig` to the directory that you downloaded the `droid` dataset into (see [src/openpi/training/config.py](../../src/openpi/training/config.py)).
 
 Then, compute normalization statistics (this will take ~10 minutes):
 ```bash
@@ -89,5 +89,5 @@ To launch training:
 uv run scripts/train.py pi05_droid_finetune --exp-name=my_experiment --overwrite
 ```
 
-Once trained, you can follow the instructions in [`examples/droid/README.md`](examples/droid/README.md) to serve the policy and run it on the robot.
+Once trained, you can follow the instructions in [`examples/droid/README.md`](README.md) to serve the policy and run it on the robot.
 

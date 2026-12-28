@@ -204,6 +204,12 @@ def populate_dataset(
 
         imgs_per_cam, state, action, velocity, effort = load_raw_episode_data(ep_path)
         num_frames = state.shape[0]
+        streams = {"action": action, "velocity": velocity, "effort": effort, **imgs_per_cam}
+        for name, values in streams.items():
+            if values is not None and len(values) != num_frames:
+                raise ValueError(
+                    f"{ep_path.name}: {name} has {len(values)} frames, expected {num_frames} to match qpos"
+                )
 
         for i in range(num_frames):
             frame = {

@@ -246,7 +246,11 @@ def port_aloha(
             raise ValueError("raw_repo_id must be provided if raw_dir does not exist")
         download_raw(raw_dir, repo_id=raw_repo_id)
 
-    hdf5_files = sorted(raw_dir.glob("episode_*.hdf5"))
+    def episode_order(path: Path):
+        suffix = path.stem.removeprefix("episode_")
+        return (0, int(suffix), path.name) if suffix.isdecimal() else (1, 0, path.name)
+
+    hdf5_files = sorted(raw_dir.glob("episode_*.hdf5"), key=episode_order)
 
     dataset = create_empty_dataset(
         repo_id,
